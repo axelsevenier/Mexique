@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Notre aventure au Yucatán</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe3;--card:#fffaf2;--ink:#2b2219;--mute:#7a6a58;--line:#e6d9c4;--terra:#c2593a;--jun:#2f5d46;--tq:#1b9aaa;--sea:#cfe9ea;--land:#efe2c8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#231d17;--ink:#f3e9d8;--mute:#b3a48e;--line:#3a3025;--sea:#14343a;--land:#3a3226;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17130f;--card:#231d17;--ink:#f3e9d8;--mute:#b3a48e;--line:#3a3025;--sea:#14343a;--land:#3a3226;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,.f{font-family:Fraunces,Georgia,serif;margin:0}
+main{max-width:920px;margin:0 auto;padding:14px 14px 96px}
+.hero{border-radius:26px;padding:28px 22px;color:#fff;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 14px,transparent 14px 28px),linear-gradient(160deg,#1b9aaa,#2f5d46 55%,#c2593a);animation:in .5s}
+.hero h1{font-size:clamp(28px,7vw,46px);line-height:1.1}
+.cd{display:flex;gap:10px;margin-top:16px}.cd div{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;text-align:center}.cd b{font:700 26px Fraunces,serif;display:block}
+.g{display:grid;gap:12px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;animation:in .4s}
+.c.k{cursor:pointer;transition:transform .2s}.c.k:active{transform:scale(.98)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--jun));transition:width .5s}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:9px;background:var(--line);color:var(--mute);margin:2px 4px 2px 0}.tag.w{background:#f3d9b0;color:#7a4a00}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;border:0;background:none;color:var(--mute);font:600 12px Inter;padding:8px 2px;border-radius:12px}.nav button.on{color:var(--terra);background:var(--line)}
+.seg{display:flex;gap:6px;margin:14px 0 0}.seg button,.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:14px;font:600 13px Inter;cursor:pointer}.seg button.on,.btn.p{background:var(--terra);color:#fff;border-color:var(--terra)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}.chips button{flex:0 0 auto;min-width:64px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:8px;font:600 12px Inter}.chips button.on{background:var(--jun);color:#fff}
+input,textarea,select{width:100%;font:inherit;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 9px}textarea{resize:vertical;min-height:70px}
+label.l{display:block;font-size:12px;color:var(--mute);margin:10px 0 3px}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:9;overflow-y:auto;padding-top:env(safe-area-inset-top,0px);animation:in .3s}.sh{max-width:760px;margin:0 auto;padding:12px 14px 60px}
+.hero2{border-radius:22px;color:#fff;padding:60px 18px 18px;margin:10px 0}.hero2 input{font:700 24px Fraunces,serif;color:#fff;border-color:rgba(255,255,255,.4);margin-top:6px}
+.row{display:grid;grid-template-columns:22px 82px 1fr 30px;gap:6px;align-items:center;margin:6px 0;border-left:4px solid;padding-left:6px}.row.d input[type=text]{text-decoration:line-through;opacity:.6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.map{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.mem img{width:100%;border-radius:12px;margin-top:8px}
+.pa{display:none}
+@media print{.nav,main,.sheet{display:none!important}.pa{display:block;padding:20px}body{background:#fff;color:#000}}
+</style></head><body><div id="root"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyBeZ4xZbHi7qvn3yxeZdLzI9OLFr-UQHxk",authDomain:"mexique-871ab.firebaseapp.com",projectId:"mexique-871ab",storageBucket:"mexique-871ab.firebasestorage.app",messagingSenderId:"127594827662",appId:"1:127594827662:web:f7cf852d84e0fbbbea1edf"});
+const fs=firebase.firestore();fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+let CODE=location.hash.slice(1);try{if(CODE)localStorage.setItem("yuc-code",CODE);else CODE=localStorage.getItem("yuc-code")||""}catch(e){}
+if(!/^[A-Za-z0-9]{16,}$/.test(CODE))CODE="";
+const root=CODE?fs.doc("voyages/"+CODE):null;
+const fsdb={collection:n=>root.collection(n),doc:p=>{const [c,i]=p.split("/");return root.collection(c).doc(i)}};
+const {useState,useEffect}=React,h=htm.bind(React.createElement),KEY="yuc27-fb1";
+const uid=()=>Math.random().toString(36).slice(2,8);
+const T={transport:["Transport","#3b6fd4"],culture:["Culture","#d9a21b"],plage:["Baignade","#14b8c4"],nature:["Nature, cénotes","#3f9b5c"],resto:["Gastronomie","#e8812c"]};
+const KC={v:"#c2593a",s:"#d9a21b",c:"#3f9b5c",p:"#14b8c4"};
+const GR=["linear-gradient(135deg,#c2593a,#e0a81c)","linear-gradient(135deg,#1b9aaa,#2f5d46)","linear-gradient(135deg,#2f5d46,#c2593a)","linear-gradient(135deg,#e0a81c,#1b9aaa)"];
+/* nom, lat, lon, type, dx, dy, ancrage (coordonnées approximatives) */
+const P={cancun:["Cancún",21.16,-86.85,"v",-8,3,"end"],vall:["Valladolid",20.69,-88.2,"v",8,4,"start"],ekb:["Ek Balam",20.89,-88.13,"s",8,3,"start"],hub:["Cénote Hubiku",20.69,-88.25,"c",0,15,"middle"],chi:["Chichén Itzá",20.68,-88.57,"s",0,-9,"middle"],izam:["Izamal",20.93,-89.02,"v",0,-9,"middle"],mer:["Mérida",20.97,-89.62,"v",0,-9,"middle"],uxm:["Uxmal",20.36,-89.77,"s",-8,3,"end"],camp:["Campeche",19.85,-90.53,"v",8,3,"start"],bec:["Becán",18.51,-89.47,"s",-8,3,"end"],bac:["Bacalar",18.68,-88.39,"p",8,3,"start"],koh:["Kohunlich",18.43,-88.8,"s",8,12,"start"],tul:["Tulum",20.21,-87.46,"s",8,3,"start"],cob:["Cobá",20.49,-87.73,"s",-8,3,"end"],playa:["Playa del Carmen",20.63,-87.07,"p",-8,-8,"end"]};
+const NIGHT=["cancun","izam","mer","bac","tul"];
+const ROUTE=["cancun","vall","hub","izam","ekb","izam","chi","izam","mer","camp","mer","uxm","bac","koh","bec","bac","tul","cob","tul","playa","cancun"];
+const LAND=[[21.6,-87.2],[21.55,-88.2],[21.4,-89],[21.3,-89.7],[20.9,-90.4],[20.2,-90.5],[19.85,-90.6],[19.2,-90.75],[18.8,-91],[17.9,-91],[17.9,-89.2],[18.2,-88.9],[18.5,-88.3],[19.4,-87.5],[20.2,-87.45],[20.65,-87.05],[21.2,-86.8],[21.5,-86.8]];
+const mk=a=>a.map(([t,l,k])=>({id:uid(),t,l,k,d:false}));
+const D=(date,city,title,pts,sum,drive,km,acts,resto,tips)=>({id:uid(),date,city,title,pts,hotel:"",conf:false,sum,drive,km,acts:mk(acts),resto,tips,notes:""});
+const init=()=>({days:[
+D("2027-02-13","Cancún","Arrivée à Cancún",["cancun"],"Arrivée à Cancún et récupération du van.","—",0,[["23:30","Arrivée à Cancún","transport"],["01:00","Récupération du van","transport"]],[],"AVE obligatoire pour l’escale à Toronto."),
+D("2027-02-14","Izamal","Valladolid et cénote Hubiku",["cancun","vall","hub","izam"],"Valladolid et baignade au cénote Hubiku, nuit à Izamal.","≈ 3 h 20",275,[["","Valladolid","culture"],["","Baignade au cénote Hubiku","nature"]],[],"Crème solaire interdite dans les cénotes : prévoir un t-shirt d’eau anti-UV."),
+D("2027-02-15","Izamal","Ek Balam et cénote",["izam","ekb"],"Site archéologique d’Ek Balam et cénote.","≈ 3 h (aller-retour)",250,[["","Site archéologique d’Ek Balam","culture"],["","Cénote","nature"]],[],"Crème solaire interdite dans les cénotes : prévoir un t-shirt d’eau anti-UV."),
+D("2027-02-16","Mérida","Chichén Itzá et Izamal",["chi","izam","mer"],"Chichén Itzá et visite d’Izamal, puis route vers Mérida.","≈ 3 h 15",206,[["","Chichén Itzá","culture"],["","Visite d’Izamal","culture"],["","Route vers Mérida","transport"]],[],"Izamal → Mérida (≈ 70 km) : distance non vérifiée."),
+D("2027-02-17","Mérida","Campeche et Mérida",["mer","camp"],"Campeche, puis balade dans Mérida.","≈ 5 h (aller-retour)",340,[["","Campeche","culture"],["","Balade dans Mérida","culture"]],[],""),
+D("2027-02-18","Bacalar","Uxmal et route vers Bacalar",["mer","uxm","bac"],"Site d’Uxmal, puis route vers Bacalar.","≈ 6 h 30",490,[["","Site d’Uxmal","culture"],["","Route vers Bacalar","transport"]],[],"Mérida → Uxmal ≈ 80 km. Uxmal → Bacalar : les sources donnent de 291 à 406 km, valeur haute retenue. À vérifier sur Google Maps avant le départ."),
+D("2027-02-19","Bacalar","Kohunlich et Becán",["bac","koh","bec"],"Sites archéologiques de Kohunlich et Becán.","≈ 4 h",265,[["","Site archéologique de Kohunlich","culture"],["","Site archéologique de Becán","culture"]],[],"Bacalar → Kohunlich ≈ 69 km ; Becán → Bacalar ≈ 128 km ; Kohunlich → Becán (≈ 65 km) déduit par différence, à vérifier."),
+D("2027-02-20","Tulum","La lagune aux sept couleurs",["bac","tul"],"Laguna de los Siete Colores, puis route vers Tulum.","≈ 3 h",210,[["","Laguna de los Siete Colores","plage"],["","Route vers Tulum","transport"]],[],""),
+D("2027-02-21","Tulum","Tulum et barrière de corail",["tul"],"Tulum et excursion à la barrière de corail.","≈ 30 min",20,[["","Tulum","culture"],["","Excursion à la barrière de corail","plage"]],[],""),
+D("2027-02-22","Tulum","Cobá et cénote Azul",["cob","tul"],"Site de Cobá et baignade au cénote Azul.","≈ 1 h 20",95,[["","Site de Cobá","culture"],["","Baignade au cénote Azul","nature"]],[],"Crème solaire interdite dans les cénotes : prévoir un t-shirt d’eau anti-UV. Tulum → Cobá : 47 km. Distance du cénote Azul non comptée : emplacement à préciser."),
+D("2027-02-23","Cancún","Playa del Carmen et départ",["tul","playa","cancun"],"Playa del Carmen, puis départ pour l’aéroport de Cancún.","≈ 1 h 30",120,[["","Playa del Carmen","plage"],["","Départ pour l’aéroport de Cancún (vol à 19 h 50)","transport"]],[],"Retour du van prévu à 18 h 30 à l’agence de l’aéroport : marge courte avant le vol de 19 h 50.")],
+mem:[],
+prac:{vols:"Arrivée à Cancún le 13 février à 23 h 30. Retour le 23 février à 19 h 50.\nVol et réservations : à compléter.",van:"Loueur, n° de réservation, horaires, montants, adresse : à compléter.",tel:"Urgences : 911 (à vérifier)\nAssistance touristique : 078 (à vérifier)\nLoueur : à compléter",rappels:"Équipement baignade : prévoir un t-shirt d’eau anti-UV (crème solaire interdite dans les cénotes).\nFormalités de transit : faire la demande d’AVE, obligatoire pour l’escale à Toronto.",devise:"Taux euro/peso : à vérifier avant le départ.\nPrévoir des petites coupures en espèces (péages, cénotes, marchés). Les cartes passent en ville, moins sur les petits sites.",secu:"Éviter de conduire de nuit. Attention aux topes (ralentisseurs) très nombreux et peu signalés.\nRespecter les limitations, s’arrêter aux contrôles, garder les papiers du van à bord.\nBoire de l’eau en bouteille, se protéger du soleil. Ne rien laisser visible dans le van.",
+budget:["Vols","Location du van","Essence et péages","Hébergements","Entrées sites et cénotes","Repas","Imprévus"].map(l=>({id:uid(),l,a:0})),
+bag:["Passeports","AVE pour l’escale à Toronto (obligatoire)","Assurance voyage et contrats","T-shirt d’eau anti-UV (crème solaire interdite dans les cénotes)","Maillots et serviettes","Chaussures d’eau","Anti-moustiques","Chapeaux et lunettes","Médicaments personnels","Pesos en espèces","Adaptateurs (prises type A/B, à vérifier)"].map(l=>({id:uid(),l,d:false}))}});
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return null};
+const fd=(s,o)=>new Date(s+"T12:00:00").toLocaleDateString("fr-FR",o);
+const X=o=>(o+91)/4.4*340,Y=a=>(21.8-a)/3.9*300;
+
+function MapView({ids,route,onPick}){
+return h`<svg viewBox="0 0 340 300" class="map"><rect width="340" height="300" fill="var(--sea)"/>
+<polygon points=${LAND.map(([a,o])=>X(o)+","+Y(a)).join(" ")} fill="var(--land)" stroke="var(--line)"/>
+<polyline points=${route.map(i=>X(P[i][2])+","+Y(P[i][1])).join(" ")} fill="none" stroke="#c2593a" stroke-width="1.6" stroke-dasharray="4 3"/>
+${ids.map(i=>{const p=P[i],x=X(p[2]),y=Y(p[1]);return h`<g key=${i} onClick=${()=>onPick(i)} style=${{cursor:"pointer"}}>
+${NIGHT.includes(i)&&h`<circle cx=${x} cy=${y} r="10" fill="none" stroke="#2f5d46" stroke-width="1.5"/>`}
+<circle cx=${x} cy=${y} r="5.5" fill=${KC[p[3]]} stroke="#fff" stroke-width="1.5"/>
+<text x=${x+p[4]} y=${y+p[5]} font-size="9" font-weight="600" text-anchor=${p[6]} fill="var(--ink)">${p[0]}</text></g>`})}
+</svg>`}
+
+const Leg=()=>h`<div style=${{fontSize:12,color:"var(--mute)",margin:"8px 0"}}>${Object.values(T).map(t=>h`<span key=${t[0]} style=${{marginRight:10}}><i class="dot" style=${{background:t[1]}}></i>${t[0]}</span>`)}</div>`;
+
+function Detail({d,i,setD,close,pick,dn,tg}){
+const upA=(id,p)=>setD(d.id,x=>({acts:x.acts.map(a=>a.id==id?{...a,...p}:a)}));
+const upR=(n,v)=>setD(d.id,x=>({resto:x.resto.map((r,k)=>k==n?v:r)}));
+return h`<div class="sheet"><div class="sh">
+<button class="btn" onClick=${close}>← Retour</button>
+<div class="hero2" style=${{background:GR[i%4]}}><div class="f">${fd(d.date,{weekday:"long",day:"numeric",month:"long"})}</div>
+<input value=${d.title} onInput=${e=>setD(d.id,{title:e.target.value})}/></div>
+<div class="c"><textarea value=${d.sum} onInput=${e=>setD(d.id,{sum:e.target.value})}></textarea>
+<div class="two"><div><label class="l">Date</label><input type="date" value=${d.date} onInput=${e=>setD(d.id,{date:e.target.value})}/></div>
+<div><label class="l">Étape (nuit)</label><input value=${d.city} onInput=${e=>setD(d.id,{city:e.target.value})}/></div>
+<div><label class="l">Trajet estimé (à vérifier)</label><input value=${d.drive} onInput=${e=>setD(d.id,{drive:e.target.value})}/></div>
+<div><label class="l">Distance estimée (km)</label><input type="number" value=${d.km} onInput=${e=>setD(d.id,{km:+e.target.value})}/></div></div>
+<label class="l">Hébergement ${!d.conf&&h`<span class="tag w">À confirmer</span>`}</label>
+<input placeholder="Nom et adresse de l’hébergement" value=${d.hotel} onInput=${e=>setD(d.id,{hotel:e.target.value})}/>
+<label class="l"><input type="checkbox" style=${{width:"auto"}} checked=${d.conf} onChange=${()=>setD(d.id,{conf:!d.conf})}/> Hébergement confirmé</label></div>
+<h3 style=${{margin:"18px 0 6px"}}>Programme</h3><${Leg}/>
+${d.acts.map(a=>h`<div key=${a.id} class=${"row"+(dn(a)?" d":"")} style=${{borderColor:T[a.k][1]}}>
+<input type="checkbox" checked=${dn(a)} onChange=${()=>tg(a)}/>
+<input type="time" value=${a.t} onInput=${e=>upA(a.id,{t:e.target.value})}/>
+<div><input type="text" value=${a.l} onInput=${e=>upA(a.id,{l:e.target.value})}/>
+<select value=${a.k} onChange=${e=>upA(a.id,{k:e.target.value})} style=${{marginTop:4,fontSize:12}}>${Object.entries(T).map(([k,v])=>h`<option key=${k} value=${k}>${v[0]}</option>`)}</select></div>
+<button class="btn" onClick=${()=>setD(d.id,x=>({acts:x.acts.filter(z=>z.id!=a.id)}))}>✕</button></div>`)}
+<button class="btn p" onClick=${()=>setD(d.id,x=>({acts:[...x.acts,{id:uid(),t:"12:00",l:"Nouvelle activité",k:"culture",d:false}]}))}>+ Ajouter une activité</button>
+<h3 style=${{margin:"18px 0 6px"}}>Carte du jour</h3><${MapView} ids=${d.pts} route=${d.pts} onPick=${pick}/>
+<h3 style=${{margin:"18px 0 6px"}}>Restaurants (idées à vérifier)</h3>
+${d.resto.map((r,n)=>h`<div key=${n} style=${{display:"flex",gap:6,margin:"6px 0"}}><input value=${r} onInput=${e=>upR(n,e.target.value)}/><button class="btn" onClick=${()=>setD(d.id,x=>({resto:x.resto.filter((_,k)=>k!=n)}))}>✕</button></div>`)}
+<button class="btn" onClick=${()=>setD(d.id,x=>({resto:[...x.resto,""]}))}>+ Adresse</button>
+<label class="l">Conseils pratiques</label><textarea value=${d.tips} onInput=${e=>setD(d.id,{tips:e.target.value})}></textarea>
+<label class="l">Notes personnelles</label><textarea value=${d.notes} onInput=${e=>setD(d.id,{notes:e.target.value})}></textarea>
+</div></div>`}
+
+function App(){
+const [S,setS]=useState(()=>load()||init()),[tab,setTab]=useState("home"),[mode,setMode]=useState("glob"),[sel,setSel]=useState(null),[cur,setCur]=useState(0),[now,setNow]=useState(Date.now()),[rst,setRst]=useState(false),[nm,setNm]=useState({day:0,k:"Anecdote",t:"",img:""});
+useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},[S]);
+useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),60000);return()=>clearInterval(t)},[]);
+const [st,setSt]=useState("load"),[db,setDb]=useState(null),[ro,setRo]=useState(false),dirty=React.useRef({}),tm=React.useRef({});
+useEffect(()=>{if(CODE){setDb(fsdb);setSt("wait")}},[]);
+useEffect(()=>{if(!db)return;const us=[],er=e=>{if(e&&e.code=="permission-denied")setRo(true)};
+us.push(db.collection("days").onSnapshot(q=>{if(q.empty){if(!q.metadata.fromCache)setSt("empty");return}const ds=q.docs.map(x=>x.data()).sort((a,b)=>a.ord-b.ord);setS(s=>({...s,days:ds.map(d=>dirty.current["days/"+d.id]?(s.days.find(x=>x.id==d.id)||d):d)}));setSt("live")},er));
+us.push(db.collection("mem").onSnapshot(q=>{const m=q.docs.map(x=>x.data()).sort((a,b)=>b.ts-a.ts);setS(s=>({...s,mem:m}))},er));
+us.push(db.collection("done").onSnapshot(q=>{const o={};q.docs.forEach(x=>{o[x.id]=!!x.data().v});setS(s=>({...s,done:o}))},er));
+us.push(db.doc("meta/prac").onSnapshot(x=>{if(x.exists&&!dirty.current["meta/prac"])setS(s=>({...s,prac:x.data()}))},er));
+return()=>us.forEach(u=>u())},[db]);
+const put=(path,obj)=>{if(!db||st!="live")return;dirty.current[path]=1;clearTimeout(tm.current[path]);const t=tm.current[path]=setTimeout(async()=>{try{await db.doc(path).set(obj)}catch(e){if(e&&e.code=="permission-denied")setRo(true)}if(tm.current[path]===t)delete dirty.current[path]},700)};
+const setD=(id,p)=>{const i=S.days.findIndex(d=>d.id==id);if(i<0)return;const nd={...S.days[i],...(typeof p=="function"?p(S.days[i]):p),ord:i};setS({...S,days:S.days.map((d,k)=>k==i?nd:d)});put("days/"+id,nd)};
+const dn=a=>S.done&&a.id in S.done?S.done[a.id]:!!a.d;
+const tg=a=>{const v=!dn(a);setS({...S,done:{...S.done,[a.id]:v}});if(db&&st=="live")db.doc("done/"+a.id).set({v}).catch(()=>setRo(true))};
+const setP=(k,v)=>{const pr={...S.prac,[k]:v};setS({...S,prac:pr});put("meta/prac",pr)};
+const open=i=>{setSel(i)};
+const pick=id=>{const i=S.days.findIndex(d=>d.pts.includes(id));if(i>=0)setSel(i)};
+const all=S.days.flatMap(d=>d.acts),done=all.filter(dn).length,pct=all.length?Math.round(done/all.length*100):0;
+const km=S.days.reduce((a,d)=>a+(+d.km||0),0),nights={};S.days.slice(0,-1).forEach(d=>nights[d.city]=(nights[d.city]||0)+1);
+const nx=S.days.find(d=>d.acts.some(a=>!dn(a))),t0=new Date(S.days[0].date+"T23:30:00").getTime(),diff=t0-now,dd=Math.floor(diff/864e5);
+const dots=d=>[...new Set(d.acts.map(a=>a.k))].map(k=>h`<i key=${k} class="dot" style=${{background:T[k][1]}}></i>`);
+const card=(d,i)=>h`<div key=${d.id} class="c k" onClick=${()=>open(i)}><div style=${{height:6,borderRadius:6,background:GR[i%4],marginBottom:8}}></div>
+<div style=${{fontSize:12,color:"var(--mute)"}}>${fd(d.date,{weekday:"long",day:"numeric",month:"short"})}</div>
+<h3 style=${{fontSize:18}}>${d.title}</h3><div style=${{margin:"4px 0"}}>${d.city} ${!d.conf&&h`<span class="tag w">Hébergement à confirmer</span>`}</div>
+<div>${dots(d)} <span class="tag">${d.km} km (estim.)</span><span class="tag">${d.acts.filter(dn).length}/${d.acts.length} faits</span></div></div>`;
+const ph=async e=>{const f=e.target.files[0];if(!f)return;const img=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas"),k=Math.min(1,640/im.width);c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);r(c.toDataURL("image/jpeg",.6))};im.src=fr.result};fr.readAsDataURL(f)});setNm(n=>({...n,img}))};
+const seed=async()=>{try{await Promise.all([...S.days.map((d,i)=>db.doc("days/d"+(i+1)).set({...d,id:"d"+(i+1),ord:i})),db.doc("meta/prac").set(S.prac)])}catch(e){setRo(true)}};
+const bn={load:"Connexion au carnet partagé…",local:"Mode local : vos modifications restent sur cet appareil.",wait:ro?"Accès refusé : vérifiez le code dans les règles Firestore et dans le lien.":"Synchronisation en cours…",live:ro?"Lecture seule : vos modifications ne sont pas enregistrées. Vérifiez le lien reçu.":"Carnet partagé : les modifications sont visibles par toute la famille."}[st];
+const banner=st=="empty"?h`<div class="c" style=${{marginBottom:10}}><b>Carnet partagé vide</b><div style=${{color:"var(--mute)",margin:"4px 0 8px"}}>Une seule personne doit démarrer le carnet. Les autres verront ensuite le même programme.</div><button class="btn p" onClick=${seed}>Démarrer le carnet partagé</button></div>`:h`<div style=${{fontSize:12,color:ro?"var(--terra)":"var(--mute)",margin:"0 4px 8px"}}>${bn}</div>`;
+const tabs=[["home","Accueil"],["days","Jours"],["map","Carte"],["mem","Souvenirs"],["info","Infos"]];
+let body;
+if(tab=="home")body=h`<div class="hero"><div style=${{opacity:.85,fontSize:13}}>CARNET DE BORD · 8 VOYAGEURS · VAN 9 PLACES</div><h1>Notre aventure au Yucatán</h1>
+<div style=${{marginTop:6}}>${fd(S.days[0].date,{day:"numeric",month:"long"})} – ${fd(S.days[S.days.length-1].date,{day:"numeric",month:"long",year:"numeric"})}</div>
+<div class="cd">${diff>0?h`<div><b>${dd}</b>jours</div><div><b>${Math.floor(diff/36e5)%24}</b>heures</div>`:h`<div><b>${pct}%</b>du voyage</div>`}</div></div>
+<div class="g"><div class="c"><h3>Progression</h3><div class="bar"><i style=${{width:pct+"%"}}></i></div>${done} / ${all.length} activités faites (${pct} %)</div>
+<div class="c k" onClick=${()=>nx&&open(S.days.indexOf(nx))}><h3>Prochaine étape</h3>${nx?h`<div>${nx.city} · ${fd(nx.date,{day:"numeric",month:"long"})}</div><div style=${{color:"var(--mute)"}}>${nx.title}</div>`:"Voyage terminé !"}</div>
+<div class="c"><h3>Distance totale</h3><div class="f" style=${{fontSize:30}}>${km} km</div><span class="tag">estimation à vérifier</span></div>
+<div class="c"><h3>Nuits par étape</h3>${Object.entries(nights).map(([c,n])=>h`<span class="tag" key=${c}>${c} · ${n}</span>`)}</div></div>`;
+if(tab=="days"){const d=S.days[cur];body=h`<div class="seg"><button class=${mode=="glob"?"on":""} onClick=${()=>setMode("glob")}>Vue globale</button><button class=${mode=="cal"?"on":""} onClick=${()=>setMode("cal")}>Calendrier</button></div>
+${mode=="glob"?h`<div class="g">${S.days.map(card)}</div>`:h`<div class="chips">${S.days.map((x,i)=>h`<button key=${x.id} class=${i==cur?"on":""} onClick=${()=>setCur(i)}>${fd(x.date,{weekday:"short"})}<br/><span class="f" style=${{fontSize:18}}>${fd(x.date,{day:"numeric"})}</span></button>`)}</div>
+<div class="c"><h3>${d.title}</h3><div style=${{color:"var(--mute)",marginBottom:8}}>${d.city} · ${d.drive} · ${d.km} km (estim.)</div>
+${d.acts.map(a=>h`<div key=${a.id} style=${{borderLeft:"4px solid "+T[a.k][1],paddingLeft:8,margin:"6px 0",opacity:dn(a)?.5:1}}><b>${a.t}</b> ${a.l}</div>`)}
+<button class="btn p" style=${{marginTop:10}} onClick=${()=>open(cur)}>Ouvrir la fiche</button></div>`}`}
+if(tab=="map")body=h`<h2 style=${{margin:"14px 0 8px"}}>Péninsule du Yucatán</h2><${MapView} ids=${Object.keys(P)} route=${ROUTE} onPick=${pick}/>
+<div style=${{fontSize:12,color:"var(--mute)",margin:"8px 0"}}><i class="dot" style=${{background:KC.v}}></i>Villes <i class="dot" style=${{background:KC.s}}></i>Sites archéologiques <i class="dot" style=${{background:KC.c}}></i>Cénote <i class="dot" style=${{background:KC.p}}></i>Lagune et plages · cercle vert = nuit · tracé = ordre chronologique. Carte schématique, positions approximatives.</div>`;
+if(tab=="mem")body=h`<h2 style=${{margin:"14px 0 8px"}}>Carnet de souvenirs</h2><div class="c">
+<div class="two"><select value=${nm.day} onChange=${e=>setNm({...nm,day:+e.target.value})}>${S.days.map((d,i)=>h`<option key=${d.id} value=${i}>${fd(d.date,{day:"numeric",month:"short"})} · ${d.city}</option>`)}</select>
+<select value=${nm.k} onChange=${e=>setNm({...nm,k:e.target.value})}>${["Anecdote","Restaurant","Visite","Meilleur moment"].map(k=>h`<option key=${k}>${k}</option>`)}</select></div>
+<textarea style=${{marginTop:8}} placeholder="Votre souvenir…" value=${nm.t} onInput=${e=>setNm({...nm,t:e.target.value})}></textarea>
+<button class="btn p" style=${{marginTop:8}} onClick=${()=>{if(!nm.t)return;const m={id:uid(),day:nm.day,k:nm.k,t:nm.t,date:S.days[nm.day].date,ts:Date.now()};setS({...S,mem:[m,...S.mem]});if(db&&st=="live")db.doc("mem/"+m.id).set(m).catch(()=>setRo(true));setNm({...nm,t:""})}}>Enregistrer</button></div>
+${S.mem.map(m=>h`<div key=${m.id} class="c mem" style=${{marginTop:10}}><span class="tag">${fd(m.date,{day:"numeric",month:"short"})}</span><span class="tag">${m.k}</span><button class="btn" style=${{float:"right"}} onClick=${()=>{setS({...S,mem:S.mem.filter(z=>z.id!=m.id)});if(db&&st=="live")db.doc("mem/"+m.id).delete().catch(()=>{})}}>✕</button><p>${m.t}</p></div>`)}`;
+if(tab=="info"){const pr=S.prac,tot=pr.budget.reduce((a,b)=>a+(+b.a||0),0);
+const ta=(k,t)=>h`<div class="c" style=${{marginTop:10}}><h3 style=${{fontSize:17}}>${t}</h3><textarea style=${{minHeight:110}} value=${pr[k]} onInput=${e=>setP(k,e.target.value)}></textarea></div>`;
+body=h`<h2 style=${{margin:"14px 0 0"}}>Informations pratiques</h2><div style=${{color:"var(--mute)",fontSize:13}}>Tout est modifiable. Les mentions « à vérifier » sont des estimations, pas des informations confirmées.</div>
+${ta("rappels","Rappels et préparatifs")}${ta("vols","Vols")}${ta("van","Location du van")}
+<div class="c" style=${{marginTop:10}}><h3 style=${{fontSize:17}}>Hébergements</h3>${S.days.map((d,i)=>h`<div key=${d.id} style=${{margin:"4px 0"}}>${fd(d.date,{day:"numeric",month:"short"})} · ${d.city} : ${d.hotel||"à confirmer"}</div>`)}<div style=${{fontSize:12,color:"var(--mute)"}}>À renseigner dans chaque fiche journée.</div></div>
+${ta("tel","Numéros utiles")}
+<div class="c" style=${{marginTop:10}}><h3 style=${{fontSize:17}}>Budget prévisionnel (€)</h3>${pr.budget.map(b=>h`<div key=${b.id} class="two" style=${{margin:"6px 0",gridTemplateColumns:"1fr 100px"}}><input value=${b.l} onInput=${e=>setP("budget",pr.budget.map(z=>z.id==b.id?{...z,l:e.target.value}:z))}/><input type="number" value=${b.a} onInput=${e=>setP("budget",pr.budget.map(z=>z.id==b.id?{...z,a:+e.target.value}:z))}/></div>`)}<b>Total : ${tot} €</b></div>
+<div class="c" style=${{marginTop:10}}><h3 style=${{fontSize:17}}>À emporter</h3>${pr.bag.map(b=>h`<div key=${b.id} style=${{display:"flex",gap:8,alignItems:"center",margin:"5px 0"}}><input type="checkbox" style=${{width:"auto"}} checked=${b.d} onChange=${()=>setP("bag",pr.bag.map(z=>z.id==b.id?{...z,d:!z.d}:z))}/><span style=${{flex:1,textDecoration:b.d?"line-through":"none"}}>${b.l}</span><button class="btn" onClick=${()=>setP("bag",pr.bag.filter(z=>z.id!=b.id))}>✕</button></div>`)}
+<button class="btn" onClick=${()=>{const l=prompt?null:null;setP("bag",[...pr.bag,{id:uid(),l:"Nouvel objet",d:false}])}}>+ Ajouter</button></div>
+${ta("devise","Pesos mexicains")}${ta("secu","Sécurité et conduite")}
+<div class="c" style=${{marginTop:10}}>${st!="live"&&h`<button class="btn" onClick=${()=>rst?(setS(init()),setRst(false)):setRst(true)}>${rst?"Confirmer : tout réinitialiser":"Réinitialiser le carnet"}</button>`} <div style=${{fontSize:12,color:"var(--mute)",marginTop:6}}>Pour enregistrer en PDF : bouton Partager du navigateur, puis Imprimer.</div></div>`}
+if(!CODE)return h`<main><div class="hero"><h1>Notre aventure au Yucatán</h1><div>Ouvrez le lien complet envoyé à la famille.</div></div></main>`;
+return h`<main>${banner}${body}</main>
+<div class="nav">${tabs.map(([k,l])=>h`<button key=${k} class=${tab==k?"on":""} onClick=${()=>setTab(k)}>${l}</button>`)}</div>
+${sel!=null&&h`<${Detail} d=${S.days[sel]} i=${sel} setD=${setD} close=${()=>setSel(null)} pick=${pick} dn=${dn} tg=${tg}/>`}
+<div class="pa"><h1>Notre aventure au Yucatán</h1>${S.days.map(d=>h`<div key=${d.id} style=${{margin:"10px 0",breakInside:"avoid"}}><h3>${fd(d.date,{weekday:"long",day:"numeric",month:"long"})} · ${d.title}</h3><div>Nuit : ${d.city} — ${d.hotel||"hébergement à confirmer"} · ${d.drive} · ${d.km} km (estim.)</div>${d.acts.map(a=>h`<div key=${a.id}>${dn(a)?"☑":"☐"} ${a.t} ${a.l}</div>`)}</div>`)}</div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`);
+</script></body></html>
